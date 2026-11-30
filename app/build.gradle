@@ -1,0 +1,106 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
+apply plugin: 'com.android.application'
+apply plugin: 'kotlin-android'
+apply plugin: 'com.google.devtools.ksp'
+apply plugin: 'dagger.hilt.android.plugin'
+apply plugin: 'org.jetbrains.kotlin.plugin.compose'
+
+android {
+  compileSdk = 37
+  defaultConfig {
+    applicationId "com.target.targetcasestudy"
+    minSdk 24
+    targetSdk 37
+    versionCode 1
+    versionName "1.0"
+    testInstrumentationRunner "com.target.targetcasestudy.HiltTestRunner"
+  }
+
+  compileOptions {
+    sourceCompatibility JavaVersion.VERSION_21
+    targetCompatibility JavaVersion.VERSION_21
+  }
+
+  kotlin {
+    jvmToolchain(21)
+  }
+
+  buildFeatures {
+    compose true
+  }
+
+  buildTypes {
+    release {
+      minifyEnabled false
+      proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+    }
+  }
+  namespace 'com.target.targetcasestudy'
+}
+
+dependencies {
+  implementation fileTree(dir: 'libs', include: ['*.jar'])
+  implementation libs.kotlin
+
+  implementation libs.androidXAppCompat
+  implementation libs.androidXActivityCompose
+  implementation libs.androidXConstraintLayout
+  implementation libs.androidXRecyclerView
+
+  //Compose
+  implementation platform(libs.composeBom)
+  implementation libs.composeRuntime
+  implementation libs.composeUi
+  implementation libs.composeFoundation
+  implementation libs.androidXUITooling
+  implementation libs.composeMaterial3
+  implementation libs.material
+
+  implementation libs.retrofit
+  implementation libs.retrofitRx2Adapter
+  implementation libs.retrofitMoshiConverter
+  implementation libs.moshiKotlin
+  implementation libs.okHttp
+
+  // JSON Parsing
+  implementation libs.gson
+
+  implementation libs.moshi
+  ksp libs.moshiKotlinCodeGen
+
+  implementation libs.jackson
+
+  // Image Loading
+  implementation libs.glide
+  implementation(libs.glideCompose) {
+    exclude group: 'androidx.compose.runtime', module: 'runtime'
+    exclude group: 'androidx.compose.runtime', module: 'runtime-saveable'
+  }
+
+  implementation libs.hiltAndroid
+  implementation libs.hiltNavigationCompose
+  implementation libs.navigationCompose
+  ksp            libs.hiltCompiler
+
+  implementation libs.roomRuntime
+  implementation libs.roomKtx
+  ksp            libs.roomCompiler
+
+  // Testing
+  testImplementation        libs.junit
+  androidTestImplementation libs.androidXTestRunner
+  androidTestImplementation libs.androidXTestCore
+  androidTestImplementation libs.androidXTestExtJunit
+  androidTestImplementation libs.espressoCore
+  testImplementation        libs.coroutinesTest
+  testImplementation        libs.turbine
+  testImplementation        libs.mockk
+  androidTestImplementation libs.hiltAndroidTesting
+  androidTestImplementation(libs.composeUiTestJunit4) {
+    exclude group: "androidx.test.espresso", module: "espresso-core"
+  }
+  debugImplementation       libs.composeUiTestManifest
+  kspAndroidTest            libs.hiltCompiler
+  kspAndroidTest            libs.hiltAndroidTesting
+}
